@@ -1,0 +1,69 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.sub-navigation {
+  background-color: $bg-secondary;
+  padding: 2em 0;
+
+  &__container {
+    @include container;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  // Wrapper con fondo verde claro redondeado
+  &__wrapper {
+    display: inline-flex;
+    background-color: $color-primary-light;
+    border-radius: 50px;
+    padding: $spacing-xs;
+    gap: $spacing-xs;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include respond-below(md) {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  // Botones dentro del wrapper
+  &__button {
+    @include body-regular;
+    padding: $spacing-md $spacing-xl;
+    background: transparent;
+    border: none;
+    color: $color-primary-dark;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all $transition-base;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &:hover:not(&--active) {
+      background-color: rgba($color-white, 0.5);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary-dark;
+      outline-offset: 2px;
+    }
+
+    // Estado activo - fondo blanco
+    &--active {
+      background-color: $color-white;
+      font-weight: $font-weight-semibold;
+      box-shadow: $box-shadow-sm;
+    }
+
+    @include respond-below(md) {
+      padding: $spacing-sm $spacing-lg;
+      font-size: $font-size-sm;
+    }
+  }
+}

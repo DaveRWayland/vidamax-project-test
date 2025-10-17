@@ -1,0 +1,133 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  width: 100%;
+}
+
+.accordion-item {
+  background: $bg-primary;
+  border: 1px solid rgba($color-dark, 0.1);
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  transition: all $transition-base;
+
+  &:hover {
+    box-shadow: $box-shadow-md;
+  }
+
+  // ============================================
+  // HEADER (PREGUNTA)
+  // ============================================
+
+  &__header {
+    width: 100%;
+    padding: $spacing-lg $spacing-xl;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $spacing-md;
+    text-align: left;
+    transition: background-color $transition-base;
+
+    &:hover {
+      background-color: rgba($color-primary-light, 0.3);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary-dark;
+      outline-offset: -2px;
+    }
+  }
+
+  &__question {
+    @include body-large;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+    flex: 1;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $color-primary-dark;
+    color: $color-white;
+    border-radius: 50%;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-light;
+    transition: transform $transition-base;
+  }
+
+  // ============================================
+  // CONTENT (RESPUESTA)
+  // ============================================
+
+  &__content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height $transition-slow ease-in-out;
+  }
+
+  &__answer {
+    padding: 0 $spacing-xl $spacing-lg $spacing-xl;
+    @include body-regular;
+    color: $text-secondary;
+    line-height: 1.8;
+  }
+
+  // ============================================
+  // ESTADO ABIERTO
+  // ============================================
+
+  &--open {
+    border-color: $color-primary-dark;
+
+    .accordion-item__header {
+      background-color: rgba($color-primary-light, 0.2);
+    }
+
+    .accordion-item__icon {
+      transform: rotate(180deg);
+      background-color: $color-secondary;
+    }
+
+    .accordion-item__content {
+      max-height: 500px; // Ajustar según necesidad
+    }
+  }
+
+  // ============================================
+  // RESPONSIVE
+  // ============================================
+
+  @include respond-below(md) {
+    &__header {
+      padding: $spacing-md $spacing-lg;
+    }
+
+    &__question {
+      font-size: $font-size-base;
+    }
+
+    &__icon {
+      width: 28px;
+      height: 28px;
+      font-size: $font-size-xl;
+    }
+
+    &__answer {
+      padding: 0 $spacing-lg $spacing-md $spacing-lg;
+      font-size: $font-size-sm;
+    }
+  }
+}

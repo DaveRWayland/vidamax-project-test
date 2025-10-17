@@ -1,0 +1,88 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.condiciones {
+  @include fade-in;
+  padding: $spacing-4xl 0;
+  background-color: $bg-secondary;
+
+  &__container {
+    @include container;
+    max-width: 900px;
+  }
+
+  &__title {
+    @include heading-2;
+    color: $color-dark;
+    text-align: center;
+    margin-bottom: $spacing-3xl;
+  }
+
+  &__content {
+    background-color: $color-white;
+    padding: $spacing-3xl;
+    border-radius: $border-radius-xl;
+    box-shadow: $box-shadow-md;
+
+    @include respond-below(md) {
+      padding: $spacing-xl;
+    }
+  }
+
+  &__section {
+    margin-bottom: $spacing-3xl;
+
+    &:last-of-type {
+      margin-bottom: $spacing-2xl;
+    }
+  }
+
+  &__section-title {
+    @include heading-3;
+    font-size: $font-size-xl;
+    color: $color-primary-dark;
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-sm;
+    border-bottom: 2px solid $color-primary-light;
+  }
+
+  &__text {
+    @include body-regular;
+    color: $text-secondary;
+    line-height: 1.8;
+    margin-bottom: $spacing-md;
+  }
+
+  &__list {
+    @include body-regular;
+    color: $text-secondary;
+    line-height: 1.8;
+    padding-left: $spacing-xl;
+
+    li {
+      margin-bottom: $spacing-sm;
+
+      &::marker {
+        color: $color-primary-dark;
+      }
+    }
+  }
+
+  &__disclaimer {
+    background: linear-gradient(135deg, rgba($color-primary-light, 0.3), rgba($color-secondary, 0.1));
+    padding: $spacing-xl;
+    border-radius: $border-radius-lg;
+    border-left: 4px solid $color-secondary;
+  }
+
+  &__disclaimer-text {
+    @include body-regular;
+    color: $text-primary;
+    line-height: 1.8;
+    margin: 0;
+
+    strong {
+      color: $color-primary-dark;
+    }
+  }
+}

@@ -1,0 +1,81 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.banner-hero {
+  position: relative;
+  width: 100%;
+  background-color: $color-white;
+  overflow: hidden;
+
+  // ============================================
+  // DECORACIONES GEOMÉTRICAS
+  // ============================================
+
+  &__decoration {
+    position: absolute;
+    z-index: 0;
+
+    &--1 {
+      top: -50px;
+      right: -50px;
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, $color-accent-green 0%, transparent 100%);
+      clip-path: polygon(100% 0, 100% 100%, 0 0);
+      opacity: 0.15;
+    }
+
+    &--2 {
+      bottom: -100px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      background: $color-primary-light;
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+  }
+
+  // ============================================
+  // CONTAINER
+  // ============================================
+
+  &__container {
+    @include container;
+    align-items: center;
+    z-index: 1;
+
+    @include respond-below(lg) {
+      grid-template-columns: 1fr;
+      gap: $spacing-2xl;
+    }
+  }
+
+  // ============================================
+  // CONTENIDO
+  // ============================================
+
+  &__content {
+    @include slide-in-up;
+  }
+
+  // ============================================
+  // IMAGEN
+  // ============================================
+
+  &__image {
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: $border-radius-xl;
+      box-shadow: $box-shadow-xl;
+      object-fit: fill;
+
+      @include respond-below(lg) {
+        max-width: 400px;
+        margin: 0 auto;
+        display: block;
+      }
+    }
+  }
+}
